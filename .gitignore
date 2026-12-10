@@ -1,0 +1,21 @@
+# Généré par live-build
+.build/
+cache/
+chroot/
+chroot.*
+binary/
+binary.*
+*.iso
+*.sha256
+*.contents
+*.files
+*.packages
+build.log
+# Régénérés à chaque « lb config »
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+# VM de test
+vm/
