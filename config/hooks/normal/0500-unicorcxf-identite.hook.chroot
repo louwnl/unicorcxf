@@ -1,0 +1,21 @@
+#!/bin/sh
+# Unicorcxf : identité du système (exécuté DANS le chroot pendant le build)
+set -e
+
+# /etc/os-release pointe vers /usr/lib/os-release, fourni par le paquet base-files.
+# dpkg-divert met la version Debian de côté : les mises à jour de base-files
+# écriront dans os-release.debian au lieu d'écraser notre fichier.
+dpkg-divert --package unicorcxf --rename \
+	--divert /usr/lib/os-release.debian --add /usr/lib/os-release
+
+cat > /usr/lib/os-release <<'EOF'
+PRETTY_NAME="Unicorcxf 1.0 (Rainbow Dash)"
+NAME="Unicorcxf"
+VERSION_ID="1.0"
+VERSION="1.0 (Rainbow Dash)"
+VERSION_CODENAME=trixie
+ID=unicorcxf
+ID_LIKE=debian
+HOME_URL="https://github.com/louwnl/unicorcxf"
+ANSI_COLOR="1;35"
+EOF
