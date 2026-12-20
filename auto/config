@@ -5,5 +5,5 @@ lb config noauto \
 	--distribution trixie \
 	--archive-areas "main contrib non-free non-free-firmware" \
 	--debian-installer none \
-	--bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr" \
+	--bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr timezone=Europe/Paris" \
 	"${@}"
