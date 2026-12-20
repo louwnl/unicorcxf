@@ -1,0 +1,15 @@
+# Bureau Plasma
+kde-plasma-desktop
+sddm
+plasma-nm
+plasma-pa
+
+# Applications de base
+konsole
+dolphin
+kate
+firefox-esr
+firefox-esr-l10n-fr
+
+# Polices
+fonts-noto-color-emoji

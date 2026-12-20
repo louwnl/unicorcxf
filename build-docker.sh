@@ -11,7 +11,8 @@ docker run --rm -it --privileged \
 	debian:trixie bash -c '
 		set -eo pipefail
 		apt-get update -qq && apt-get install -y -qq live-build >/dev/null
-		if [ "$ACTION" = clean ]; then lb clean --purge; exit 0; fi
+		if [ "$ACTION" = purge ]; then lb clean --purge; exit -1; fi
+		lb clean
 		lb config
 		lb build 2>&1 | tee build.log
 		chown "$HOTE_UID:$HOTE_GID" *.iso build.log
