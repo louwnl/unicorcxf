@@ -19,3 +19,8 @@ config/common
 config/source
 # VM de test
 vm/
+# Générés par « lb config »
+config/package-lists/live.list.chroot
+config/hooks/**/*.hook.*
+# ...sauf nos propres hooks
+!config/hooks/**/*unicorcxf*.hook.*
