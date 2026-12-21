@@ -8,6 +8,7 @@ cd "$(dirname "$0")"
 docker run --rm -it --privileged \
 	-v "$PWD":/unicorcxf -w /unicorcxf \
 	-e ACTION="${1:-build}" -e HOTE_UID="$(id -u)" -e HOTE_GID="$(id -g)" \
+	-e DEBIAN_FRONTEND=noninteractive \
 	debian:trixie bash -c '
 		set -eo pipefail
 		apt-get update -qq && apt-get install -y -qq live-build >/dev/null

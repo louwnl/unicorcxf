@@ -19,3 +19,8 @@ ID_LIKE=debian
 HOME_URL="https://github.com/louwnl/unicorcxf"
 ANSI_COLOR="1;35"
 EOF
+
+# live-build remplace /etc/os-release (normalement un lien vers /usr/lib/os-release)
+# par une copie du fichier Debian, avec IMAGE_ID et BUILD_ID en plus.
+# On remet le lien : tous les programmes liront notre fichier.
+ln -sf ../usr/lib/os-release /etc/os-release
